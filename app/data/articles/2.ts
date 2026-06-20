@@ -2,122 +2,81 @@ import type { Article } from "./types";
 
 const article2: Article = {
     id: 2,
-    title: "Mengenal Component di React JS",
-    date: "15/06/2026",
+    title: "Biaya Server untuk Website Frontend Statis",
+    date: "19/06/2026",
     content: [
         {
             type: "text",
             value:
-                "Component adalah bagian dasar dalam React. Semua tampilan di React dibuat menggunakan component agar kode lebih rapi, mudah dikelola, dan bisa digunakan kembali.",
+                "Sebelum melakukan deploy website frontend statis, penting untuk memahami biaya yang mungkin diperlukan. Kabar baiknya, sebagian besar platform hosting modern menyediakan paket gratis yang cukup untuk kebutuhan belajar, portofolio, maupun proyek skala kecil.",
         },
         {
             type: "text",
             value:
-                "Component biasanya dibuat menggunakan function yang mengembalikan JSX.",
+                "Website statis adalah website yang terdiri dari file HTML, CSS, JavaScript, gambar, dan aset lainnya tanpa memerlukan server backend yang berjalan terus-menerus.",
+        },
+        {
+            type: "text",
+            value:
+                "Berikut beberapa platform populer beserta gambaran biaya yang umum ditawarkan:",
+        },
+        {
+            type: "text",
+            value:
+                "1. GitHub Pages - Gratis untuk website statis yang di-host dari repository GitHub. Cocok untuk portofolio pribadi dan proyek pembelajaran.",
+        },
+        {
+            type: "text",
+            value:
+                "2. Vercel - Menyediakan paket gratis untuk proyek pribadi dan skala kecil. Paket berbayar biasanya digunakan ketika membutuhkan performa lebih tinggi atau fitur tim.",
+        },
+        {
+            type: "text",
+            value:
+                "3. Netlify - Memiliki paket gratis yang cukup lengkap untuk deploy website statis. Biaya tambahan hanya diperlukan jika penggunaan bandwidth dan build melebihi batas paket gratis.",
+        },
+        {
+            type: "text",
+            value:
+                "4. Cloudflare Pages - Menawarkan layanan deploy website statis secara gratis dengan jaringan CDN global yang membantu mempercepat akses website.",
+        },
+        {
+            type: "text",
+            value:
+                "5. Firebase Hosting - Menyediakan kuota gratis untuk hosting website statis. Jika trafik meningkat, biaya akan mengikuti penggunaan resource yang dipakai.",
+        },
+        {
+            type: "text",
+            value:
+                "Untuk sebagian besar siswa, mahasiswa, atau developer pemula, paket gratis dari platform-platform tersebut biasanya sudah cukup untuk menjalankan website portofolio, landing page, blog sederhana, maupun proyek tugas.",
+        },
+        {
+            type: "text",
+            value:
+                "Biaya mulai perlu dipertimbangkan ketika website memiliki banyak pengunjung, membutuhkan domain khusus dalam jumlah banyak, atau memerlukan fitur tambahan seperti analitik lanjutan dan kolaborasi tim.",
+        },
+        {
+            type: "text",
+            value:
+                "Selain biaya hosting, kamu juga dapat membeli nama domain agar website terlihat lebih profesional. Harga domain umumnya berkisar antara Rp150.000 hingga Rp300.000 per tahun tergantung ekstensi yang dipilih.",
+        },
+        {
+            type: "text",
+            value:
+                "Contoh perkiraan biaya website portofolio sederhana:",
         },
         {
             type: "code",
-            language: "javascript",
-            value: `function Header() {
-    return <h1>Selamat Datang</h1>;
-}`,
+            language: "text",
+            value: `Hosting: Gratis( Vercel / Netlify / GitHub Pages )
+Domain: Rp150.000 - Rp300.000 / tahun
+SSL: Gratis
+Total: Sekitar Rp150.000 - Rp300.000 / tahun`,
         },
         {
             type: "text",
             value:
-                "Agar bisa digunakan di file lain, component dapat diekspor menggunakan export default.",
-        },
-        {
-            type: "code",
-            language: "javascript",
-            value: `function Header() {
-    return <h1>Selamat Datang</h1>;
-}
-
-export default Header;`,
-        },
-        {
-            type: "text",
-            value:
-                "Untuk menggunakan component yang sudah dibuat, lakukan import terlebih dahulu lalu panggil seperti tag HTML.",
-        },
-        {
-            type: "code",
-            language: "javascript",
-            value: `import Header from "./Header";
-
-function App() {
-    return (
-        <div>
-            <Header />
-        </div>
-    );
-}`,
-        },
-        {
-            type: "text",
-            value:
-                "Nama component harus diawali huruf besar (PascalCase). Jika menggunakan huruf kecil, React akan menganggapnya sebagai tag HTML biasa.",
-        },
-        {
-            type: "code",
-            language: "javascript",
-            value: `function UserProfile() {
-    return <h2>Profil Pengguna</h2>;
-}`,
-        },
-        {
-            type: "text",
-            value:
-                "Satu component dapat berisi component lain. Konsep ini disebut nested component.",
-        },
-        {
-            type: "code",
-            language: "javascript",
-            value: `function Header() {
-    return <h1>Website Saya</h1>;
-}
-
-function App() {
-    return (
-        <div>
-            <Header />
-            <p>Konten utama website</p>
-        </div>
-    );
-}`,
-        },
-        {
-            type: "text",
-            value:
-                "Component dapat digunakan berkali-kali tanpa menulis ulang kode yang sama.",
-        },
-        {
-            type: "code",
-            language: "javascript",
-            value: `function Button() {
-    return <button>Klik Saya</button>;
-}
-
-function App() {
-    return (
-        <div>
-            <Button />
-            <Button />
-            <Button />
-        </div>
-    );
-}`,
-        },
-        {
-            type: "text",
-            value:
-                "Keuntungan menggunakan component adalah kode menjadi lebih terstruktur, mudah dibaca, mudah dirawat, dan dapat digunakan kembali di banyak halaman.",
-        },
-        {
-            type: "text",
-            value:
-                "Setelah memahami component, materi berikutnya yang wajib dipelajari adalah Props untuk mengirim data antar component dan State untuk mengelola data yang berubah.",
+                "Dengan memanfaatkan paket gratis dan hanya membeli domain, kamu sudah bisa memiliki website profesional yang dapat diakses dari seluruh dunia.",
         },
     ],
 };

@@ -2,213 +2,116 @@ import type { Article } from "./types";
 
 const article5: Article = {
     id: 5,
-    title: "Membagi Kode ke Dalam Beberapa File",
+    title: "Macam-Macam Server untuk Backend dan Biayanya",
     date: "17/06/2026",
     content: [
         {
             type: "text",
             value:
-                "Seiring bertambahnya ukuran aplikasi React, menulis semua component dan hook dalam satu file akan membuat kode sulit dibaca dan dirawat. Oleh karena itu, React biasanya menggunakan banyak file yang saling terhubung melalui export dan import.",
+                "Backend membutuhkan server untuk menjalankan aplikasi, menyimpan data, dan menangani request dari frontend. Server ini bisa berupa VPS, cloud server, atau layanan managed backend.",
         },
         {
             type: "text",
             value:
-                "Konsep dasarnya adalah membuat module pada file terpisah, kemudian mengekspornya agar bisa digunakan di file lain.",
-        },
-        {
-            type: "code",
-            language: "javascript",
-            value: `function Header() {
-    return <h1>Website Saya</h1>;
-}
-
-export default Header;`,
+                "Pemilihan server backend sangat penting karena mempengaruhi performa, skalabilitas, dan biaya aplikasi.",
         },
         {
             type: "text",
             value:
-                "Component yang sudah diekspor dapat digunakan pada file lain dengan import.",
-        },
-        {
-            type: "code",
-            language: "javascript",
-            value: `import Header from "./Header";
-
-function App() {
-    return (
-        <div>
-            <Header />
-        </div>
-    );
-}`,
+                "Berikut adalah beberapa jenis server backend yang umum digunakan beserta perkiraan biayanya:",
         },
         {
             type: "text",
             value:
-                "Penulisan './Header' berarti React akan mencari file Header.js, Header.jsx, Header.ts, atau Header.tsx pada folder yang sama.",
+                "1. Shared Hosting - Server yang digunakan bersama dengan pengguna lain. Cocok untuk website sederhana atau backend kecil dengan traffic rendah. Biaya sekitar Rp10.000 - Rp50.000 per bulan.",
         },
         {
             type: "text",
             value:
-                "Selain export default, JavaScript juga menyediakan named export.",
-        },
-        {
-            type: "code",
-            language: "javascript",
-            value: `export function Header() {
-    return <h1>Website Saya</h1>;
-}`,
+                "2. VPS (Virtual Private Server) - Server virtual yang memberikan kontrol lebih besar dibanding shared hosting. Cocok untuk API, aplikasi backend, dan project menengah. Biaya sekitar Rp50.000 - Rp300.000 per bulan.",
         },
         {
             type: "text",
             value:
-                "Named export harus di-import menggunakan kurung kurawal.",
-        },
-        {
-            type: "code",
-            language: "javascript",
-            value: `import { Header } from "./Header";`,
+                "3. Cloud Server (AWS, Google Cloud, Azure) - Server yang sangat fleksibel dan scalable. Digunakan oleh aplikasi besar yang membutuhkan performa tinggi. Biaya mulai dari Rp100.000 hingga jutaan rupiah tergantung pemakaian.",
         },
         {
             type: "text",
             value:
-                "Satu file dapat memiliki beberapa named export sekaligus.",
-        },
-        {
-            type: "code",
-            language: "javascript",
-            value: `export function Header() {
-    return <h1>Header</h1>;
-}
-
-export function Footer() {
-    return <h1>Footer</h1>;
-}`,
-        },
-        {
-            type: "code",
-            language: "javascript",
-            value: `import {
-    Header,
-    Footer,
-} from "./Layout";
-
-function App() {
-    return (
-        <>
-            <Header />
-            <Footer />
-        </>
-    );
-}`,
+                "4. Serverless Backend (Vercel Functions, Firebase Functions, AWS Lambda) - Tidak perlu mengelola server secara langsung, hanya menjalankan fungsi saat dibutuhkan. Biaya biasanya berdasarkan jumlah request (pay per use).",
         },
         {
             type: "text",
             value:
-                "Selain component, custom hook juga sering dipindahkan ke file terpisah agar dapat digunakan oleh banyak component.",
-        },
-        {
-            type: "code",
-            language: "javascript",
-            value: `import { useState } from "react";
-
-export function useCounter() {
-    const [count, setCount] =
-        useState(0);
-
-    const increment = () => {
-        setCount(count + 1);
-    };
-
-    return {
-        count,
-        increment,
-    };
-}`,
+                "5. Managed Backend (Firebase, Supabase, Appwrite) - Backend siap pakai yang sudah menyediakan database, authentication, dan API. Cocok untuk pemula dan startup. Banyak yang memiliki paket gratis dengan batas tertentu.",
         },
         {
             type: "text",
             value:
-                "File hook biasanya diawali dengan kata 'use' agar mengikuti aturan React Hooks.",
-        },
-        {
-            type: "text",
-            value:
-                "Hook yang sudah diekspor dapat digunakan pada component lain melalui import.",
-        },
-        {
-            type: "code",
-            language: "javascript",
-            value: `import { useCounter }
-from "./hooks/useCounter";
-
-function Counter() {
-    const {
-        count,
-        increment,
-    } = useCounter();
-
-    return (
-        <button onClick={increment}>
-            {count}
-        </button>
-    );
-}`,
-        },
-        {
-            type: "text",
-            value:
-                "Struktur folder yang rapi akan memudahkan pengelolaan project React yang besar.",
+                "Contoh perbandingan biaya sederhana:",
         },
         {
             type: "code",
             language: "text",
-            value: `src/
-├── components/
-│   ├── Header.jsx
-│   └── Footer.jsx
-├── hooks/
-│   └── useCounter.js
-├── pages/
-│   └── Home.jsx
-└── App.jsx`,
+            value: `Shared Hosting     : Rp10.000 - Rp50.000 / bulan
+VPS                : Rp50.000 - Rp300.000 / bulan
+Cloud Server       : Rp100.000 - >Rp1.000.000 / bulan
+Serverless         : Gratis - sesuai pemakaian
+Managed Backend    : Gratis - berbayar (fitur tambahan)`,
         },
         {
             type: "text",
             value:
-                "Untuk mempermudah import, beberapa project membuat file index sebagai pusat export.",
+                "Shared hosting biasanya kurang cocok untuk backend modern karena keterbatasan performa dan fleksibilitas.",
+        },
+        {
+            type: "text",
+            value:
+                "VPS menjadi pilihan paling populer untuk pemula yang ingin belajar backend karena harganya murah dan fleksibel.",
+        },
+        {
+            type: "text",
+            value:
+                "Cloud server digunakan oleh aplikasi besar seperti e-commerce, sosial media, dan aplikasi dengan jutaan pengguna karena bisa diskalakan sesuai kebutuhan.",
+        },
+        {
+            type: "text",
+            value:
+                "Serverless cocok untuk aplikasi kecil hingga menengah karena tidak perlu mengelola server secara manual dan hanya membayar sesuai penggunaan.",
+        },
+        {
+            type: "text",
+            value:
+                "Managed backend seperti Firebase dan Supabase sangat membantu developer karena sudah menyediakan banyak fitur siap pakai seperti database, login, dan API.",
+        },
+        {
+            type: "text",
+            value:
+                "Selain biaya server, backend juga biasanya membutuhkan domain dan database tambahan jika tidak menggunakan layanan terintegrasi.",
+        },
+        {
+            type: "text",
+            value:
+                "Contoh struktur biaya backend sederhana:",
         },
         {
             type: "code",
-            language: "javascript",
-            value: `export { default as Header }
-from "./Header";
-
-export { default as Footer }
-from "./Footer";`,
+            language: "text",
+            value: `Server VPS        : Rp50.000 - Rp150.000 / bulan
+Domain API        : Rp150.000 / tahun
+Database (opsi)   : Gratis - Rp100.000 / bulan
+SSL               : Gratis
+Total estimasi    : ± Rp60.000 - Rp300.000 / bulan`,
         },
         {
             type: "text",
             value:
-                "Dengan cara ini, component dapat di-import dari satu lokasi saja.",
-        },
-        {
-            type: "code",
-            language: "javascript",
-            value: `import {
-    Header,
-    Footer,
-} from "./components";`,
+                "Memahami jenis server backend dan biayanya membantu developer memilih teknologi yang sesuai dengan kebutuhan dan skala aplikasi.",
         },
         {
             type: "text",
             value:
-                "Memecah module menjadi beberapa file membuat kode lebih terorganisir, mudah dicari, mudah diuji, dan memudahkan kerja tim dalam project React yang besar.",
-        },
-        {
-            type: "text",
-            value:
-                "Setelah memahami cara memecah module, materi berikutnya yang penting dipelajari adalah Lifecycle dan Hook seperti useEffect untuk menjalankan kode saat component dirender atau ketika data berubah.",
+                "Untuk pemula, disarankan memulai dari VPS murah atau layanan managed backend agar lebih fokus ke pengembangan aplikasi tanpa harus mengurus server terlalu rumit.",
         },
     ],
 };

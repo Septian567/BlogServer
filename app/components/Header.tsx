@@ -14,7 +14,7 @@ export default function Header()
             <div className="mx-auto flex max-w-4xl items-center justify-between px-4 py-5 sm:px-6">
                 <div>
                     <h1 className="text-2xl font-bold text-zinc-900 dark:text-white sm:text-3xl">
-                        Blog1 - React Js
+                        Blog2 - Server
                     </h1>
                 </div>
 

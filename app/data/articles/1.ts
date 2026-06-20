@@ -2,79 +2,83 @@ import type { Article } from "./types";
 
 const article1: Article = {
     id: 1,
-    title: "Cara Memulai React JS",
+    title: "Macam-Macam Server untuk Deploy Frontend (Website Statis)",
     date: "15/06/2026",
     content: [
         {
             type: "text",
             value:
-                "Buka Visual Studio Code, siapkan folder proyek misalnya 'Belajar React', lalu buka terminal di VS Code",
-        },
-        {
-            type: "image",
-            src: "/images/terminal.PNG",
-            alt: "Terminal VS Code",
+                "Setelah selesai membuat website frontend, langkah berikutnya adalah melakukan deploy agar website dapat diakses secara online oleh siapa saja melalui internet.",
         },
         {
             type: "text",
             value:
-                "Kemudian ketik perintah berikut untuk membuat project Next.js",
+                "Ada banyak layanan hosting yang bisa digunakan untuk deploy website statis seperti HTML, CSS, JavaScript, React, Vue, maupun hasil build dari Next.js.",
+        },
+        {
+            type: "text",
+            value:
+                "Berikut beberapa server atau platform yang paling sering digunakan untuk deploy frontend:",
+        },
+        {
+            type: "text",
+            value:
+                "1. Vercel - Platform yang dibuat khusus untuk framework modern seperti Next.js. Proses deploy sangat mudah karena terintegrasi langsung dengan GitHub.",
+        },
+        {
+            type: "text",
+            value:
+                "2. Netlify - Cocok untuk website statis dan Single Page Application (SPA). Menyediakan fitur deploy otomatis setiap kali ada perubahan pada repository Git.",
+        },
+        {
+            type: "text",
+            value:
+                "3. GitHub Pages - Layanan gratis dari GitHub yang memungkinkan hosting website statis langsung dari repository GitHub.",
+        },
+        {
+            type: "text",
+            value:
+                "4. Firebase Hosting - Layanan hosting dari Google yang cepat dan mudah digunakan untuk aplikasi frontend modern.",
+        },
+        {
+            type: "text",
+            value:
+                "5. Cloudflare Pages - Platform deploy frontend dengan CDN global dari Cloudflare sehingga website dapat diakses lebih cepat dari berbagai negara.",
+        },
+        {
+            type: "text",
+            value:
+                "Contoh perintah build sebelum deploy pada project React atau Next.js:",
         },
         {
             type: "code",
-            language: "javascript",
-            value: `npm create next-app@latest my-app`,
+            language: "bash",
+            value: `npm run build`,
         },
         {
             type: "text",
             value:
-                "Saat muncul beberapa pertanyaan (setup form), kamu bisa jawab seperti ini: pilih Yes untuk ESLint, App Router, dan pilih No untuk TypeScript jika masih pemula",
+                "Hasil build biasanya akan menghasilkan folder yang berisi file website siap deploy ke server hosting.",
         },
         {
             type: "text",
             value:
-                "Setelah proses selesai, masuk ke folder project dengan perintah berikut",
-        },
-        {
-            type: "code",
-            language: "javascript",
-            value: `cd my-app`,
+                "Untuk deploy menggunakan Vercel, kamu bisa menghubungkan repository GitHub lalu klik tombol Deploy.",
         },
         {
             type: "text",
             value:
-                "Lalu jalankan project dengan perintah berikut",
-        },
-        {
-            type: "code",
-            language: "javascript",
-            value: `npm run dev`,
+                "Untuk GitHub Pages, file website akan diambil dari branch tertentu dan dipublikasikan menjadi website yang dapat diakses secara online.",
         },
         {
             type: "text",
             value:
-                "Jika berhasil, buka browser dan akses http://localhost:3000 untuk melihat tampilan awal Next.js",
+                "Pemula biasanya disarankan menggunakan Vercel atau Netlify karena proses setup yang sangat sederhana dan tersedia paket gratis.",
         },
         {
             type: "text",
             value:
-                "Selanjutnya kamu bisa mulai mengedit halaman utama di file app/page.js",
-        },
-        {
-            type: "code",
-            language: "javascript",
-            value: `export default function Home() {
-    return (
-        <div>
-            <h1>Halo, saya sedang belajar Next.js 🚀</h1>
-        </div>
-    );
-}`,
-        },
-        {
-            type: "text",
-            value:
-                "Setiap perubahan di file akan otomatis tampil di browser (hot reload), jadi kamu tidak perlu refresh manual",
+                "Dengan memahami berbagai pilihan server deploy frontend, kamu dapat memilih platform yang paling sesuai dengan kebutuhan proyek yang sedang dikerjakan.",
         },
     ],
 };

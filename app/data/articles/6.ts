@@ -2,240 +2,135 @@ import type { Article } from "./types";
 
 const article6: Article = {
     id: 6,
-    title: "Struktur Proyek Next.js yang Ideal",
+    title: "Tempat Membeli Domain & API serta Biayanya",
     date: "17/06/2026",
     content: [
         {
             type: "text",
             value:
-                "Saat membangun aplikasi Next.js, struktur folder yang rapi sangat penting agar kode mudah dikelola, terutama ketika jumlah halaman, component, dan fitur terus bertambah.",
+                "Dalam pengembangan website dan aplikasi backend, kamu biasanya membutuhkan domain dan juga layanan API atau backend service. Domain digunakan sebagai alamat website, sedangkan API digunakan untuk menghubungkan frontend dengan backend.",
         },
         {
             type: "text",
             value:
-                "Tidak ada satu struktur yang wajib digunakan, tetapi ada beberapa pola yang umum dipakai dalam project Next.js modern.",
+                "Domain adalah nama unik seperti example.com yang digunakan agar website lebih mudah diakses dibandingkan menggunakan alamat IP server.",
         },
         {
             type: "text",
             value:
-                "Untuk project kecil yang hanya memiliki satu halaman, struktur folder biasanya cukup sederhana.",
+                "Sementara itu, API (Application Programming Interface) biasanya disediakan oleh layanan backend untuk mengelola data seperti login, produk, dan transaksi.",
+        },
+        {
+            type: "text",
+            value:
+                "Berikut adalah tempat populer untuk membeli domain:",
+        },
+        {
+            type: "text",
+            value:
+                "1. Niagahoster - Salah satu penyedia domain dan hosting populer di Indonesia. Harga domain .com biasanya sekitar Rp150.000 - Rp200.000 per tahun.",
+        },
+        {
+            type: "text",
+            value:
+                "2. Rumahweb - Penyedia domain lokal dengan layanan stabil dan dukungan bahasa Indonesia. Harga domain hampir sama, sekitar Rp150.000 - Rp250.000 per tahun.",
+        },
+        {
+            type: "text",
+            value:
+                "3. Domain international seperti Namecheap - Cocok untuk developer yang ingin harga lebih murah. Domain .com bisa sekitar $8 - $12 per tahun.",
+        },
+        {
+            type: "text",
+            value:
+                "4. Google Domains (sekarang bagian dari Squarespace) - Mudah digunakan dan langsung terintegrasi dengan layanan Google.",
+        },
+        {
+            type: "text",
+            value:
+                "5. Cloudflare Registrar - Menawarkan harga domain tanpa markup tambahan, hanya harga asli dari registry.",
+        },
+        {
+            type: "text",
+            value:
+                "Selain domain, kamu juga membutuhkan API atau backend service untuk aplikasi modern.",
+        },
+        {
+            type: "text",
+            value:
+                "Berikut beberapa tempat populer untuk API dan backend service:",
+        },
+        {
+            type: "text",
+            value:
+                "1. Firebase (Google) - Menyediakan authentication, database, hosting, dan API siap pakai. Banyak fitur gratis untuk pemula.",
+        },
+        {
+            type: "text",
+            value:
+                "2. Supabase - Alternatif Firebase berbasis PostgreSQL. Memiliki paket gratis dan cocok untuk aplikasi modern.",
+        },
+        {
+            type: "text",
+            value:
+                "3. RapidAPI - Marketplace API yang menyediakan berbagai API siap pakai seperti cuaca, pembayaran, AI, dan lainnya.",
+        },
+        {
+            type: "text",
+            value:
+                "4. AWS (Amazon Web Services) - Menyediakan API Gateway, Lambda, database, dan layanan backend skala besar. Biaya tergantung pemakaian.",
+        },
+        {
+            type: "text",
+            value:
+                "5. Vercel / Netlify Functions - Menyediakan serverless API untuk frontend modern seperti Next.js dan React.",
+        },
+        {
+            type: "text",
+            value:
+                "Perkiraan biaya domain dan API secara umum:",
         },
         {
             type: "code",
             language: "text",
-            value: `src /
-└── app /
-    ├── layout.tsx
-    └── page.tsx`,
-        },
-        {
-            type: "text",
-            value:
-                "Folder app berisi halaman dan routing. File page.tsx adalah halaman utama, sedangkan layout.tsx digunakan sebagai layout yang membungkus seluruh halaman.",
-        },
-        {
-            type: "text",
-            value:
-                "Ketika project mulai memiliki banyak halaman, setiap halaman biasanya dibuat dalam folder tersendiri.",
-        },
-        {
-            type: "code",
-            language: "text",
-            value: `src /
-└── app /
-    ├── page.tsx
-    ├── about /
-    │   └── page.tsx
-    ├── contact /
-    │   └── page.tsx
-    └── products /
-        └── page.tsx`,
-        },
-        {
-            type: "text",
-            value:
-                "Struktur di atas akan menghasilkan route /, /about, /contact, dan /products secara otomatis.",
-        },
-        {
-            type: "text",
-            value:
-                "Ketika jumlah component semakin banyak, sebaiknya component dipindahkan ke folder khusus agar tidak bercampur dengan halaman.",
-        },
-        {
-            type: "code",
-            language: "text",
-            value: `src /
-├── app /
-└── components /
-    ├── Header.tsx
-    ├── Footer.tsx
-    └── Button.tsx`,
-        },
-        {
-            type: "text",
-            value:
-                "Folder components biasanya berisi component yang dapat digunakan kembali di berbagai halaman.",
-        },
-        {
-            type: "text",
-            value:
-                "Custom Hook juga sebaiknya ditempatkan pada folder khusus agar mudah ditemukan.",
-        },
-        {
-            type: "code",
-            language: "text",
-            value: `src /
-├── app /
-├── components /
-└── hooks /
-    ├── useCounter.ts
-    ├── useTheme.ts
-    └── useUser.ts`,
-        },
-        {
-            type: "text",
-            value:
-                "Folder hooks digunakan untuk menyimpan custom hook yang berisi logika yang dapat digunakan oleh banyak component.",
-        },
-        {
-            type: "text",
-            value:
-                "Aset statis seperti gambar, icon, dan file lainnya biasanya disimpan di folder public.",
-        },
-        {
-            type: "code",
-            language: "text",
-            value: `public /
-├── images /
-│   ├── banner.jpg
-│   └── logo.png
-├── icons /
-│   └── search.svg
-└── favicon.ico`,
-        },
-        {
-            type: "text",
-            value:
-                "Semua file dalam folder public dapat diakses langsung melalui URL aplikasi.",
-        },
-        {
-            type: "code",
-            language: "javascript",
-            value: `< img
-src = "/images/logo.png"
-alt = "Logo"
-    /> `,
-        },
-        {
-            type: "text",
-            value:
-                "Untuk project yang lebih besar, biasanya dibuat folder khusus untuk utility function.",
-        },
-        {
-            type: "code",
-            language: "text",
-            value: `src /
-└── lib /
-    ├── api.ts
-    ├── fetcher.ts
-    └── formatDate.ts`,
-        },
-        {
-            type: "text",
-            value:
-                "Folder lib sering digunakan untuk helper, konfigurasi API, formatter, dan berbagai fungsi pendukung lainnya.",
-        },
-        {
-            type: "text",
-            value:
-                "Jika aplikasi menggunakan TypeScript, tipe data juga biasanya dipisahkan ke folder khusus.",
-        },
-        {
-            type: "code",
-            language: "text",
-            value: `src /
-└── types /
-    ├── user.ts
-    ├── product.ts
-    └── article.ts`,
-        },
-        {
-            type: "text",
-            value:
-                "Dengan memisahkan tipe data, kode menjadi lebih konsisten dan mudah digunakan kembali.",
-        },
-        {
-            type: "text",
-            value:
-                "Folder styles dapat digunakan untuk menyimpan file CSS global atau styling tambahan.",
-        },
-        {
-            type: "code",
-            language: "text",
-            value: `src /
-└── styles /
-    ├── globals.css
-    └── article.css`,
-        },
-        {
-            type: "text",
-            value:
-                "Berikut contoh struktur yang cukup ideal untuk sebagian besar project Next.js skala kecil hingga menengah.",
-        },
-        {
-            type: "code",
-            language: "text",
-            value: `src /
-├── app /
-│   ├── layout.tsx
-│   ├── page.tsx
-│   ├── about /
-│   │   └── page.tsx
-│   ├── blog /
-│   │   ├── page.tsx
-│   │   └──[slug] /
-│   │       └── page.tsx
-│   └── contact /
-│       └── page.tsx
-│
-├── components /
-│   ├── Header.tsx
-│   ├── Footer.tsx
-│   ├── Navbar.tsx
-│   └── Button.tsx
-│
-├── hooks /
-│   ├── useTheme.ts
-│   └── useCounter.ts
-│
-├── lib /
-│   ├── api.ts
-│   └── formatDate.ts
-│
-├── types /
-│   ├── article.ts
-│   └── user.ts
-│
-└── styles /
-    └── globals.css
+            value: `DOMAIN:
+- .com / .net       : Rp150.000 - Rp250.000 / tahun
+- .id               : Rp200.000 - Rp400.000 / tahun
+- Internasional     : $8 - $15 / tahun
 
-public /
-├── images /
-├── icons /
-└── favicon.ico`,
+API / BACKEND:
+- Firebase          : Gratis - sesuai pemakaian
+- Supabase          : Gratis - $25+/bulan
+- AWS               : Mulai dari ribuan - jutaan rupiah
+- RapidAPI          : Gratis - berbayar per request
+- Serverless API    : Gratis - pay per use`,
         },
         {
             type: "text",
             value:
-                "Struktur tersebut sudah cukup untuk menangani banyak halaman, component yang dapat digunakan kembali, custom hook, aset statis, helper function, dan tipe data tanpa membuat project menjadi berantakan.",
+                "Domain biasanya dibayar per tahun, sedangkan API atau backend biasanya menggunakan sistem langganan atau pay-per-use tergantung layanan.",
         },
         {
             type: "text",
             value:
-                "Seiring bertambahnya ukuran aplikasi, struktur folder dapat disesuaikan dengan kebutuhan tim, namun prinsip utamanya tetap sama yaitu memisahkan halaman, component, hook, aset, dan logika aplikasi agar kode mudah dipahami dan dirawat.",
+                "Untuk pemula, kombinasi paling umum adalah menggunakan domain dari Namecheap atau Niagahoster, lalu backend menggunakan Firebase atau Supabase karena mudah digunakan dan memiliki paket gratis.",
+        },
+        {
+            type: "text",
+            value:
+                "Untuk project yang lebih besar, biasanya digunakan AWS atau cloud provider lain karena lebih fleksibel dan dapat menangani traffic tinggi.",
+        },
+        {
+            type: "text",
+            value:
+                "Memilih tempat membeli domain dan layanan API sangat penting karena akan mempengaruhi biaya jangka panjang, kemudahan pengembangan, dan skalabilitas aplikasi.",
+        },
+        {
+            type: "text",
+            value:
+                "Dengan memahami pilihan ini, developer dapat membangun website dan aplikasi yang profesional, stabil, dan siap digunakan oleh banyak pengguna.",
         },
     ],
 };
 
 export default article6;
-

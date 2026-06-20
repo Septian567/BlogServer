@@ -2,188 +2,115 @@ import type { Article } from "./types";
 
 const article3: Article = {
     id: 3,
-    title: "Mengenal Props di React JS",
+    title: "Pentingnya Server untuk Aplikasi Web atau Android",
     date: "17/06/2026",
     content: [
         {
             type: "text",
             value:
-                "Props (Properties) adalah cara React mengirim data dari parent component ke child component. Dengan props, component menjadi lebih fleksibel dan dapat digunakan kembali dengan data yang berbeda.",
+                "Server merupakan komputer atau layanan yang bertugas menyimpan, mengelola, dan menyediakan data yang dibutuhkan oleh aplikasi web maupun aplikasi Android.",
         },
         {
             type: "text",
             value:
-                "Props dikirim saat component dipanggil menggunakan atribut seperti pada HTML.",
+                "Ketika pengguna membuka aplikasi, aplikasi tersebut biasanya akan berkomunikasi dengan server untuk mengambil atau mengirim data.",
+        },
+        {
+            type: "text",
+            value:
+                "Tanpa server, data hanya tersimpan di perangkat pengguna sehingga sulit digunakan bersama oleh banyak pengguna.",
         },
         {
             type: "code",
-            language: "javascript",
-            value: `function App() {
-    return <Welcome name="Budi" />;
-}`,
+            language: "text",
+            value: `Pengguna
+    ↓
+Aplikasi
+    ↓
+Server
+    ↓
+Database`,
         },
         {
             type: "text",
             value:
-                "Data yang dikirim melalui props dapat diterima sebagai parameter pada function component.",
+                "Sebagai contoh, saat login ke sebuah aplikasi, username dan password akan dikirim ke server untuk diverifikasi sebelum pengguna dapat masuk ke sistem.",
+        },
+        {
+            type: "text",
+            value:
+                "Server juga berfungsi sebagai tempat penyimpanan data penting seperti akun pengguna, produk, transaksi, pesan, dan berbagai informasi lainnya.",
         },
         {
             type: "code",
-            language: "javascript",
-            value: `function Welcome(props) {
-    return <h1>Halo, {props.name}</h1>;
-}`,
+            language: "text",
+            value: `Data yang umum disimpan di server:
+- Data pengguna
+    - Data produk
+        - Data transaksi
+            - File gambar
+                - Riwayat aktivitas`,
         },
         {
             type: "text",
             value:
-                "Saat component dijalankan, nilai props.name akan berisi data yang dikirim dari parent component.",
+                "Pada aplikasi Android, server sering digunakan melalui API (Application Programming Interface) yang menjadi jembatan komunikasi antara aplikasi dan database.",
+        },
+        {
+            type: "text",
+            value:
+                "Misalnya pada aplikasi toko online, daftar produk tidak disimpan langsung di aplikasi, melainkan diambil dari server setiap kali pengguna membuka halaman produk.",
         },
         {
             type: "code",
-            language: "javascript",
-            value: `function App() {
-    return <Welcome name="Budi" />;
-}
-
-// Output:
-// Halo, Budi`,
+            language: "text",
+            value: `Android App
+    ↓ Request
+API Server
+    ↓
+Database
+    ↓ Response
+Android App`,
         },
         {
             type: "text",
             value:
-                "Props juga dapat langsung di-destructuring agar kode lebih ringkas dan mudah dibaca.",
+                "Pada aplikasi web, server tidak hanya mengirim data tetapi juga dapat menjalankan logika bisnis seperti menghitung total pembayaran, memvalidasi data, dan mengelola hak akses pengguna.",
+        },
+        {
+            type: "text",
+            value:
+                "Keuntungan menggunakan server adalah data dapat diakses dari berbagai perangkat selama pengguna memiliki koneksi internet.",
+        },
+        {
+            type: "text",
+            value:
+                "Server juga membantu menjaga keamanan data karena informasi penting tidak disimpan langsung di aplikasi yang digunakan pengguna.",
         },
         {
             type: "code",
-            language: "javascript",
-            value: `function Welcome({ name }) {
-    return <h1>Halo, {name}</h1>;
-}`,
+            language: "text",
+            value: `Keuntungan Server:
+✓ Data terpusat
+✓ Dapat diakses banyak pengguna
+✓ Lebih aman
+✓ Mudah diperbarui
+✓ Mendukung sinkronisasi data`,
         },
         {
             type: "text",
             value:
-                "Sebuah component dapat menerima lebih dari satu props sekaligus.",
-        },
-        {
-            type: "code",
-            language: "javascript",
-            value: `function User({ name, age }) {
-    return (
-        <div>
-            <h2>{name}</h2>
-            <p>Umur: {age} tahun</p>
-        </div>
-    );
-}
-
-function App() {
-    return <User name="Siti" age={20} />;
-}`,
+                "Saat jumlah pengguna bertambah, server dapat ditingkatkan kapasitasnya agar aplikasi tetap berjalan dengan baik dan cepat.",
         },
         {
             type: "text",
             value:
-                "Props tidak hanya berupa string, tetapi juga dapat berupa angka, boolean, array, object, bahkan function.",
-        },
-        {
-            type: "code",
-            language: "javascript",
-            value: `function Product({ name, price }) {
-    return (
-        <p>
-            {name} - Rp{price}
-        </p>
-    );
-}
-
-function App() {
-    return (
-        <Product
-            name="Keyboard"
-            price={250000}
-        />
-    );
-}`,
+                "Karena itu, server menjadi komponen penting dalam pengembangan aplikasi modern, baik untuk website, aplikasi Android, maupun aplikasi lintas platform lainnya.",
         },
         {
             type: "text",
             value:
-                "Props bersifat read-only, artinya child component tidak boleh mengubah nilai props yang diterimanya.",
-        },
-        {
-            type: "code",
-            language: "javascript",
-            value: `function Counter({ count }) {
-    // Jangan lakukan ini
-    count = count + 1;
-
-    return <p>{count}</p>;
-}`,
-        },
-        {
-            type: "text",
-            value:
-                "Jika ingin mengubah data, gunakan State. Props hanya digunakan untuk menerima data dari component lain.",
-        },
-        {
-            type: "text",
-            value:
-                "Props juga dapat digunakan untuk mengirim function dari parent ke child component.",
-        },
-        {
-            type: "code",
-            language: "javascript",
-            value: `function Button({ onClick }) {
-    return (
-        <button onClick={onClick}>
-            Klik Saya
-        </button>
-    );
-}
-
-function App() {
-    function handleClick() {
-        alert("Button diklik");
-    }
-
-    return (
-        <Button onClick={handleClick} />
-    );
-}`,
-        },
-        {
-            type: "text",
-            value:
-                "Dengan props, satu component dapat digunakan berulang kali dengan data yang berbeda tanpa membuat component baru.",
-        },
-        {
-            type: "code",
-            language: "javascript",
-            value: `function Card({ title }) {
-    return <h2>{title}</h2>;
-}
-
-function App() {
-    return (
-        <div>
-            <Card title="Artikel React" />
-            <Card title="Artikel JavaScript" />
-            <Card title="Artikel TypeScript" />
-        </div>
-    );
-}`,
-        },
-        {
-            type: "text",
-            value:
-                "Props merupakan konsep penting dalam React karena memungkinkan komunikasi data antar component secara terstruktur.",
-        },
-        {
-            type: "text",
-            value:
-                "Setelah memahami Props, materi berikutnya yang perlu dipelajari adalah State untuk mengelola data yang dapat berubah dan membuat tampilan menjadi interaktif.",
+                "Memahami fungsi server akan membantu developer merancang aplikasi yang dapat menyimpan data, melayani banyak pengguna, dan bekerja secara efisien di dunia nyata.",
         },
     ],
 };

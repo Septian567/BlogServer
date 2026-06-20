@@ -2,206 +2,155 @@ import type { Article } from "./types";
 
 const article4: Article = {
     id: 4,
-    title: "Mengenal State di React JS",
+    title: "Website dengan Backend dan Data Dinamis",
     date: "17/06/2026",
     content: [
         {
             type: "text",
             value:
-                "State adalah data yang disimpan di dalam component dan dapat berubah seiring waktu. Ketika state berubah, React akan otomatis memperbarui tampilan yang menggunakan data tersebut.",
+                "Dalam website modern, data tidak hanya disimpan di frontend, tetapi juga di backend. Backend bertugas mengelola data, menyimpan ke database, dan mengirimkan data ke frontend ketika dibutuhkan.",
         },
         {
             type: "text",
             value:
-                "Untuk membuat state pada function component, React menyediakan Hook bernama useState.",
+                "Frontend (React, Vue, atau framework lain) akan menampilkan data yang berasal dari backend melalui API.",
+        },
+        {
+            type: "code",
+            language: "text",
+            value: `Frontend (Browser)
+    ↓ Request (API)
+Backend Server
+    ↓
+Database
+    ↓ Response (JSON)
+Frontend`,
+        },
+        {
+            type: "text",
+            value:
+                "Backend biasanya dibuat menggunakan teknologi seperti Node.js, Express, Laravel, Django, atau Spring Boot.",
+        },
+        {
+            type: "text",
+            value:
+                "Frontend akan mengambil data dari backend menggunakan HTTP request seperti GET, POST, PUT, dan DELETE.",
         },
         {
             type: "code",
             language: "javascript",
-            value: `import { useState } from "react";
-
-function Counter() {
-    const [count, setCount] = useState(0);
-
-    return <h1>{count}</h1>;
+            value: `fetch("https://api.example.com/users")
+    .then((res) => res.json())
+    .then((data) => console.log(data));`,
+        },
+        {
+            type: "text",
+            value:
+                "Data yang dikirim dari backend biasanya dalam format JSON agar mudah digunakan oleh frontend.",
+        },
+        {
+            type: "code",
+            language: "json",
+            value: `{
+    "name": "Budi",
+    "age": 20,
+    "isLogin": true
 }`,
         },
         {
             type: "text",
             value:
-                "useState mengembalikan dua nilai, yaitu state saat ini dan function untuk mengubah state tersebut.",
-        },
-        {
-            type: "code",
-            language: "javascript",
-            value: `const [count, setCount] = useState(0);
-
-// count => nilai state
-// setCount => function untuk mengubah state`,
+                "Frontend dapat menyimpan data sementara dari backend agar tidak perlu mengambil ulang setiap saat. Konsep ini mirip dengan state di React, tetapi dalam konteks aplikasi web secara umum.",
         },
         {
             type: "text",
             value:
-                "Nilai awal state ditentukan melalui parameter useState. Pada contoh sebelumnya, nilai awal count adalah 0.",
-        },
-        {
-            type: "text",
-            value:
-                "Untuk mengubah state, gunakan function setter yang diberikan oleh useState.",
+                "Contohnya, data user yang sudah diambil dari backend bisa disimpan di memory aplikasi sementara agar tampilan lebih cepat.",
         },
         {
             type: "code",
             language: "javascript",
-            value: `import { useState } from "react";
+            value: `let userData = null;
 
-function Counter() {
-    const [count, setCount] = useState(0);
+async function getUser() {
+    const response = await fetch("/api/user");
+    userData = await response.json();
+}
 
-    return (
-        <button onClick={() => setCount(1)}>
-            Ubah Nilai
-        </button>
-    );
-}`,
+getUser();`,
         },
         {
             type: "text",
             value:
-                "Ketika state berubah, React akan melakukan render ulang component sehingga tampilan selalu sesuai dengan data terbaru.",
+                "Backend juga bertanggung jawab untuk mengelola perubahan data, seperti menambah, mengubah, atau menghapus data di database.",
         },
         {
             type: "code",
-            language: "javascript",
-            value: `import { useState } from "react";
-
-function Counter() {
-    const [count, setCount] = useState(0);
-
-    return (
-        <div>
-            <h1>{count}</h1>
-
-            <button
-                onClick={() => setCount(count + 1)}
-            >
-                Tambah
-            </button>
-        </div>
-    );
-}`,
+            language: "text",
+            value: `Contoh operasi backend:
+- GET    → mengambil data
+- POST   → menambah data
+- PUT    → mengubah data
+- DELETE → menghapus data`,
         },
         {
             type: "text",
             value:
-                "State dapat menyimpan berbagai tipe data seperti string, number, boolean, array, maupun object.",
+                "Ketika pengguna melakukan aksi di frontend, seperti klik tombol atau mengisi form, data akan dikirim ke backend untuk diproses.",
         },
         {
             type: "code",
             language: "javascript",
-            value: `const [name, setName] = useState("Budi");
-const [age, setAge] = useState(20);
-const [isLogin, setIsLogin] = useState(false);`,
-        },
-        {
-            type: "text",
-            value:
-                "State string sering digunakan untuk menyimpan data dari input pengguna.",
-        },
-        {
-            type: "code",
-            language: "javascript",
-            value: `import { useState } from "react";
-
-function Form() {
-    const [name, setName] = useState("");
-
-    return (
-        <input
-            type="text"
-            value={name}
-            onChange={(e) =>
-                setName(e.target.value)
-            }
-        />
-    );
-}`,
-        },
-        {
-            type: "text",
-            value:
-                "Saat mengubah state berdasarkan nilai sebelumnya, gunakan callback function agar hasilnya lebih aman.",
-        },
-        {
-            type: "code",
-            language: "javascript",
-            value: `setCount((prevCount) => {
-    return prevCount + 1;
+            value: `fetch("/api/user", {
+    method: "POST",
+    headers: {
+        "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+        name: "Budi",
+        age: 20,
+    }),
 });`,
         },
         {
             type: "text",
             value:
-                "State yang berupa object harus diperbarui dengan menyalin data lama terlebih dahulu menggunakan spread operator.",
+                "Backend kemudian akan menyimpan data tersebut ke database dan mengembalikan response ke frontend.",
+        },
+        {
+            type: "text",
+            value:
+                "Dengan adanya backend, website menjadi lebih dinamis karena data dapat berubah sesuai interaksi pengguna dan tersimpan secara permanen.",
+        },
+        {
+            type: "text",
+            value:
+                "Perbedaan utama frontend dan backend adalah frontend bertugas menampilkan data, sedangkan backend bertugas mengelola dan menyediakan data.",
+        },
+        {
+            type: "text",
+            value:
+                "Contoh sederhana alur kerja website dengan backend:",
         },
         {
             type: "code",
-            language: "javascript",
-            value: `const [user, setUser] = useState({
-    name: "Budi",
-    age: 20,
-});
-
-setUser({
-    ...user,
-    age: 21,
-});`,
+            language: "text",
+            value: `User → Klik tombol
+    ↓
+Frontend → Kirim request ke backend
+    ↓
+Backend → Proses data
+    ↓
+Database → Simpan / ambil data
+    ↓
+Backend → Kirim response
+    ↓
+Frontend → Tampilkan data`,
         },
         {
             type: "text",
             value:
-                "Begitu juga dengan array, sebaiknya membuat array baru saat memperbarui state.",
-        },
-        {
-            type: "code",
-            language: "javascript",
-            value: `const [items, setItems] = useState([
-    "Laptop",
-    "Mouse",
-]);
-
-setItems([
-    ...items,
-    "Keyboard",
-]);`,
-        },
-        {
-            type: "text",
-            value:
-                "Perbedaan utama Props dan State adalah Props dikirim dari component lain dan tidak boleh diubah oleh penerima, sedangkan State dimiliki dan dikelola oleh component itu sendiri.",
-        },
-        {
-            type: "code",
-            language: "javascript",
-            value: `function Profile({ name }) {
-    const [age, setAge] = useState(20);
-
-    return (
-        <div>
-            <p>Nama: {name}</p>
-            <p>Umur: {age}</p>
-        </div>
-    );
-}`,
-        },
-        {
-            type: "text",
-            value:
-                "State adalah konsep penting yang membuat aplikasi React menjadi interaktif karena data dapat berubah berdasarkan aksi pengguna.",
-        },
-        {
-            type: "text",
-            value:
-                "Setelah memahami State, materi berikutnya yang perlu dipelajari adalah Event Handling untuk menangani interaksi pengguna seperti klik tombol, input form, dan berbagai event lainnya.",
+                "Setelah memahami konsep backend dan komunikasi dengan frontend, langkah berikutnya adalah mempelajari REST API dan authentication untuk membuat aplikasi yang lebih kompleks dan aman.",
         },
     ],
 };
